@@ -1,0 +1,2267 @@
+{
+  "schema_version": "2.2.0",
+  "methodology": "v2",
+  "benchmark": "teanga-bench",
+  "benchmark_name": "Teanga Bench",
+  "benchmark_version": "0.2.0",
+  "started_at": "2026-12-02T14:15:14+00:00",
+  "generated_at": "2026-12-02T16:57:47+00:00",
+  "run_kind": "live",
+  "status": "complete",
+  "incomplete_reason": null,
+  "model": {
+    "id": "amazon/ergo-1.0",
+    "family": "amazon",
+    "inspect_id": "openrouter/amazon/ergo-1.0",
+    "pricing": {
+      "prompt_usd_per_token": 1e-06,
+      "completion_usd_per_token": 3e-06,
+      "cache_read_usd_per_token": 3e-08,
+      "cache_write_usd_per_token": null,
+      "source": "https://openrouter.ai/api/v1/models",
+      "retrieved_at": "2026-12-02T14:12:48+00:00"
+    }
+  },
+  "config": {
+    "epochs": 1,
+    "limit": null,
+    "max_cost_usd": 12.0,
+    "max_tokens": {
+      "candidate": 16000,
+      "judge": 1024
+    },
+    "reasoning_effort": "tokens:512",
+    "batch": false,
+    "temperature": "provider default",
+    "bootstrap": {
+      "seed": 20261115,
+      "resamples": 2000,
+      "confidence": 0.95
+    },
+    "tests": [
+      "blas/morphology",
+      "blas/translation",
+      "blas/tutor_accuracy"
+    ],
+    "pricing_source": "https://openrouter.ai/api/v1/models",
+    "dataset_hashes": {
+      "blas/morphology": "sha256:0d340626c8a0987b8354dcdbd4d2bef6b0abf9a15adb1f1071824f64b2687e0a",
+      "blas/translation": "sha256:ae9b1209c0708664a4e740a004e0a65128875ee5f5fe419dfd74e9b9ba2db125",
+      "blas/tutor_accuracy": "sha256:35c37d9211b59701c9bd59aba03c606468fb220a1ef8393de240cf7a499b5c87"
+    },
+    "log_dir": "logs/amazon__ergo-1.0-20261202T141513Z"
+  },
+  "judges": [
+    "deepseek/deepseek-v4.1-flash-1017",
+    "qwen/qwen3.8-flash"
+  ],
+  "judge_info": {
+    "called": true,
+    "families": {
+      "deepseek/deepseek-v4.1-flash-1017": "deepseek",
+      "qwen/qwen3.8-flash": "qwen"
+    },
+    "rule": "One fixed judge pair for every run. Judges mark only the explanation of tutor items, and the explanation passes only when both judges pass it. When the candidate is in the family of either judge, or a judge is missing from the live model list, the explanation is not scored.",
+    "retries_per_call": 3,
+    "pricing": {
+      "deepseek/deepseek-v4.1-flash-1017": {
+        "prompt_usd_per_token": 2e-08,
+        "completion_usd_per_token": 2e-07,
+        "cache_read_usd_per_token": 1e-09,
+        "cache_write_usd_per_token": null,
+        "retrieved_at": "2026-12-02T14:12:48+00:00"
+      },
+      "qwen/qwen3.8-flash": {
+        "prompt_usd_per_token": 1.5e-07,
+        "completion_usd_per_token": 4.7e-07,
+        "cache_read_usd_per_token": 1.6e-08,
+        "cache_write_usd_per_token": null,
+        "retrieved_at": "2026-12-02T14:12:48+00:00"
+      }
+    }
+  },
+  "explanation_status": "scored",
+  "gold": {
+    "note": "Gold comes from the source files named on each item. Teanga Bench did not have native-speaker review. An item counts as human-checked only when its source file records human review. Judge marks on tutor explanations are made by models and are not human-validated."
+  },
+  "cost": {
+    "cap_usd": 12.0,
+    "total_usd": 3.70469361,
+    "candidate_usd": 3.63097032,
+    "judge_usd": 0.07372329,
+    "cap_reached": false,
+    "by_model": {
+      "amazon/ergo-1.0": {
+        "calls": 900,
+        "input_tokens": 80868,
+        "output_tokens": 1183002,
+        "cache_read_tokens": 36544,
+        "cache_write_tokens": 0,
+        "cost_usd": 3.63097032
+      },
+      "deepseek/deepseek-v4.1-flash-1017": {
+        "calls": 185,
+        "input_tokens": 49133,
+        "output_tokens": 52142,
+        "cache_read_tokens": 1170,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.01141223
+      },
+      "qwen/qwen3.8-flash": {
+        "calls": 218,
+        "input_tokens": 67488,
+        "output_tokens": 111038,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.06231106
+      }
+    }
+  },
+  "overall": {
+    "score": 0.7498192830193777,
+    "ci95": [
+      0.7230662678860597,
+      0.7750088942125914
+    ],
+    "n_tests": 3,
+    "n_items": 900,
+    "by_language": {
+      "breton": {
+        "score": 0.6625957139637784,
+        "ci95": [
+          0.595453682775797,
+          0.730447763444436
+        ],
+        "n_tests": 2,
+        "n_items": 120
+      },
+      "cornish": {
+        "score": 0.6489259995066576,
+        "ci95": [
+          0.5806591866583608,
+          0.7147658832222211
+        ],
+        "n_tests": 2,
+        "n_items": 120
+      },
+      "irish": {
+        "score": 0.8361120580033469,
+        "ci95": [
+          0.7910694261726741,
+          0.8779026283005497
+        ],
+        "n_tests": 3,
+        "n_items": 180
+      },
+      "manx": {
+        "score": 0.5478911894851037,
+        "ci95": [
+          0.4865868190879106,
+          0.6048192778459732
+        ],
+        "n_tests": 2,
+        "n_items": 120
+      },
+      "scots-gaelic": {
+        "score": 0.7978284020515497,
+        "ci95": [
+          0.7479541241939663,
+          0.8459287868898696
+        ],
+        "n_tests": 3,
+        "n_items": 180
+      },
+      "welsh": {
+        "score": 0.8253666360910099,
+        "ci95": [
+          0.7773596639776775,
+          0.8685569640196702
+        ],
+        "n_tests": 3,
+        "n_items": 180
+      }
+    }
+  },
+  "truncation": {
+    "max_tokens": 16000,
+    "n_item_epochs": 900,
+    "n_truncated_item_epochs": 7,
+    "rule": "A scored item-epoch is truncated when a candidate call stopped at the answer limit. It is scored by the normal rules, so an empty answer scores 0."
+  },
+  "suites": {
+    "blas": {
+      "tests": {
+        "morphology": {
+          "suite": "blas",
+          "test": "morphology",
+          "scoring": "accept_list",
+          "dataset": "full",
+          "status": "complete",
+          "incomplete_reason": null,
+          "first_error": null,
+          "n_items_dataset": 360,
+          "n_errors": 0,
+          "n_truncated_item_epochs": 1,
+          "score": 0.7972222222222223,
+          "ci95": [
+            0.7555555555555555,
+            0.8388888888888889
+          ],
+          "n_items": 360,
+          "epochs": 1,
+          "consistency": null,
+          "cost_usd": 1.43761676,
+          "cost_per_correct_usd": 0.005009117630662021,
+          "cost": {
+            "candidate": {
+              "calls": 360,
+              "input_tokens": 36290,
+              "output_tokens": 467011,
+              "cache_read_tokens": 9792,
+              "cache_write_tokens": 0,
+              "cost_usd": 1.43761676
+            },
+            "judge": {
+              "calls": 0,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 0,
+              "cost_usd": 0.0
+            }
+          },
+          "n_human_checked": 0,
+          "by_language": {
+            "breton": {
+              "score": 0.7,
+              "ci95": [
+                0.5833333333333334,
+                0.8166666666666667
+              ],
+              "n_items": 60,
+              "epochs": 1,
+              "consistency": null
+            },
+            "cornish": {
+              "score": 0.65,
+              "ci95": [
+                0.5333333333333333,
+                0.7666666666666667
+              ],
+              "n_items": 60,
+              "epochs": 1,
+              "consistency": null
+            },
+            "irish": {
+              "score": 0.9,
+              "ci95": [
+                0.8166666666666667,
+                0.9666666666666667
+              ],
+              "n_items": 60,
+              "epochs": 1,
+              "consistency": null
+            },
+            "manx": {
+              "score": 0.75,
+              "ci95": [
+                0.6333333333333333,
+                0.85
+              ],
+              "n_items": 60,
+              "epochs": 1,
+              "consistency": null
+            },
+            "scots-gaelic": {
+              "score": 0.8833333333333333,
+              "ci95": [
+                0.8,
+                0.95
+              ],
+              "n_items": 60,
+              "epochs": 1,
+              "consistency": null
+            },
+            "welsh": {
+              "score": 0.9,
+              "ci95": [
+                0.8166666666666667,
+                0.9666666666666667
+              ],
+              "n_items": 60,
+              "epochs": 1,
+              "consistency": null
+            }
+          },
+          "by_l1": {
+            "none": {
+              "score": 0.7972222222222223,
+              "ci95": [
+                0.7555555555555555,
+                0.8388888888888889
+              ],
+              "n_items": 360,
+              "epochs": 1,
+              "consistency": null
+            }
+          },
+          "by_phenomenon": {
+            "article_gender_mutation": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 31,
+              "epochs": 1,
+              "consistency": null
+            },
+            "copula": {
+              "score": 0.8709677419354839,
+              "ci95": [
+                0.7419354838709677,
+                0.967741935483871
+              ],
+              "n_items": 31,
+              "epochs": 1,
+              "consistency": null
+            },
+            "noun_genitive": {
+              "score": 0.8888888888888888,
+              "ci95": [
+                0.6666666666666666,
+                1.0
+              ],
+              "n_items": 9,
+              "epochs": 1,
+              "consistency": null
+            },
+            "noun_plural": {
+              "score": 0.6,
+              "ci95": [
+                0.43333333333333335,
+                0.7666666666666667
+              ],
+              "n_items": 30,
+              "epochs": 1,
+              "consistency": null
+            },
+            "noun_vocative": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 4,
+              "epochs": 1,
+              "consistency": null
+            },
+            "number_cardinal": {
+              "score": 0.8333333333333334,
+              "ci95": [
+                0.7,
+                0.9666666666666667
+              ],
+              "n_items": 30,
+              "epochs": 1,
+              "consistency": null
+            },
+            "number_counting": {
+              "score": 0.4,
+              "ci95": [
+                0.0,
+                0.8
+              ],
+              "n_items": 5,
+              "epochs": 1,
+              "consistency": null
+            },
+            "number_ordinal": {
+              "score": 0.8,
+              "ci95": [
+                0.6666666666666666,
+                0.9333333333333333
+              ],
+              "n_items": 30,
+              "epochs": 1,
+              "consistency": null
+            },
+            "number_personal": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 9,
+              "epochs": 1,
+              "consistency": null
+            },
+            "prepositional_pronoun": {
+              "score": 0.6428571428571429,
+              "ci95": [
+                0.4642857142857143,
+                0.8214285714285714
+              ],
+              "n_items": 28,
+              "epochs": 1,
+              "consistency": null
+            },
+            "verb_conditional": {
+              "score": 0.782608695652174,
+              "ci95": [
+                0.6086956521739131,
+                0.9565217391304348
+              ],
+              "n_items": 23,
+              "epochs": 1,
+              "consistency": null
+            },
+            "verb_future": {
+              "score": 0.6521739130434783,
+              "ci95": [
+                0.43478260869565216,
+                0.8260869565217391
+              ],
+              "n_items": 23,
+              "epochs": 1,
+              "consistency": null
+            },
+            "verb_futureIndicative": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 3,
+              "epochs": 1,
+              "consistency": null
+            },
+            "verb_imperative": {
+              "score": 0.8518518518518519,
+              "ci95": [
+                0.7037037037037037,
+                0.9629629629629629
+              ],
+              "n_items": 27,
+              "epochs": 1,
+              "consistency": null
+            },
+            "verb_imperfect": {
+              "score": 0.6428571428571429,
+              "ci95": [
+                0.35714285714285715,
+                0.8571428571428571
+              ],
+              "n_items": 14,
+              "epochs": 1,
+              "consistency": null
+            },
+            "verb_past": {
+              "score": 0.7727272727272727,
+              "ci95": [
+                0.5909090909090909,
+                0.9090909090909091
+              ],
+              "n_items": 22,
+              "epochs": 1,
+              "consistency": null
+            },
+            "verb_pastConditional": {
+              "score": 0.75,
+              "ci95": [
+                0.25,
+                1.0
+              ],
+              "n_items": 4,
+              "epochs": 1,
+              "consistency": null
+            },
+            "verb_pastParticiple": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 4,
+              "epochs": 1,
+              "consistency": null
+            },
+            "verb_pluperfect": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 5,
+              "epochs": 1,
+              "consistency": null
+            },
+            "verb_present": {
+              "score": 0.8260869565217391,
+              "ci95": [
+                0.6521739130434783,
+                0.9565217391304348
+              ],
+              "n_items": 23,
+              "epochs": 1,
+              "consistency": null
+            },
+            "verb_preterite": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 5,
+              "epochs": 1,
+              "consistency": null
+            }
+          },
+          "by_cefr": {
+            "A1": {
+              "score": 0.835820895522388,
+              "ci95": [
+                0.7761194029850746,
+                0.8955223880597015
+              ],
+              "n_items": 134,
+              "epochs": 1,
+              "consistency": null
+            },
+            "A2": {
+              "score": 0.7214285714285714,
+              "ci95": [
+                0.6428571428571429,
+                0.7928571428571428
+              ],
+              "n_items": 140,
+              "epochs": 1,
+              "consistency": null
+            },
+            "B1": {
+              "score": 0.7435897435897436,
+              "ci95": [
+                0.5897435897435898,
+                0.8717948717948718
+              ],
+              "n_items": 39,
+              "epochs": 1,
+              "consistency": null
+            },
+            "B2": {
+              "score": 0.875,
+              "ci95": [
+                0.6875,
+                1.0
+              ],
+              "n_items": 16,
+              "epochs": 1,
+              "consistency": null
+            },
+            "unspecified": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 31,
+              "epochs": 1,
+              "consistency": null
+            }
+          },
+          "by_evidence": {
+            "blas-app+bunamo": {
+              "score": 0.9090909090909091,
+              "ci95": [
+                0.7272727272727273,
+                1.0
+              ],
+              "n_items": 11,
+              "epochs": 1,
+              "consistency": null
+            },
+            "blas-app+kaikki": {
+              "score": 0.7727272727272727,
+              "ci95": [
+                0.7045454545454546,
+                0.8295454545454546
+              ],
+              "n_items": 176,
+              "epochs": 1,
+              "consistency": null
+            },
+            "blas-app-only": {
+              "score": 0.815028901734104,
+              "ci95": [
+                0.7572254335260116,
+                0.8728323699421965
+              ],
+              "n_items": 173,
+              "epochs": 1,
+              "consistency": null
+            }
+          },
+          "by_language_phenomenon": {
+            "breton": {
+              "article_gender_mutation": {
+                "score": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "copula": {
+                "score": 0.8,
+                "ci95": [
+                  0.4,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "noun_plural": {
+                "score": 0.6,
+                "ci95": [
+                  0.2,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "number_cardinal": {
+                "score": 0.8,
+                "ci95": [
+                  0.4,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "number_ordinal": {
+                "score": 0.8,
+                "ci95": [
+                  0.4,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "prepositional_pronoun": {
+                "score": 0.8,
+                "ci95": [
+                  0.4,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "verb_conditional": {
+                "score": 0.4,
+                "ci95": [
+                  0.0,
+                  0.8
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "verb_future": {
+                "score": 0.6,
+                "ci95": [
+                  0.2,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              }
+            },
+            "cornish": {
+              "article_gender_mutation": {
+                "score": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_items": 6,
+                "epochs": 1,
+                "consistency": null
+              },
+              "copula": {
+                "score": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_items": 6,
+                "epochs": 1,
+                "consistency": null
+              },
+              "noun_plural": {
+                "score": 0.3333333333333333,
+                "ci95": [
+                  0.0,
+                  0.6666666666666666
+                ],
+                "n_items": 6,
+                "epochs": 1,
+                "consistency": null
+              },
+              "number_cardinal": {
+                "score": 0.8333333333333334,
+                "ci95": [
+                  0.5,
+                  1.0
+                ],
+                "n_items": 6,
+                "epochs": 1,
+                "consistency": null
+              },
+              "number_ordinal": {
+                "score": 0.6666666666666666,
+                "ci95": [
+                  0.329166666666674,
+                  1.0
+                ],
+                "n_items": 6,
+                "epochs": 1,
+                "consistency": null
+              },
+              "prepositional_pronoun": {
+                "score": 0.4,
+                "ci95": [
+                  0.0,
+                  0.8
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "verb_future": {
+                "score": 0.2,
+                "ci95": [
+                  0.0,
+                  0.6
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "verb_imperative": {
+                "score": 0.8,
+                "ci95": [
+                  0.4,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "verb_imperfect": {
+                "score": 0.6,
+                "ci95": [
+                  0.2,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "verb_past": {
+                "score": 0.4,
+                "ci95": [
+                  0.0,
+                  0.8
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "verb_present": {
+                "score": 0.8,
+                "ci95": [
+                  0.4,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              }
+            },
+            "manx": {
+              "article_gender_mutation": {
+                "score": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_items": 6,
+                "epochs": 1,
+                "consistency": null
+              },
+              "copula": {
+                "score": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_items": 6,
+                "epochs": 1,
+                "consistency": null
+              },
+              "noun_plural": {
+                "score": 0.4,
+                "ci95": [
+                  0.0,
+                  0.8
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "number_cardinal": {
+                "score": 0.6,
+                "ci95": [
+                  0.2,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "number_ordinal": {
+                "score": 0.4,
+                "ci95": [
+                  0.0,
+                  0.8
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "prepositional_pronoun": {
+                "score": 0.6,
+                "ci95": [
+                  0.2,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "verb_conditional": {
+                "score": 0.8,
+                "ci95": [
+                  0.4,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "verb_future": {
+                "score": 0.6,
+                "ci95": [
+                  0.2,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "verb_imperative": {
+                "score": 0.6,
+                "ci95": [
+                  0.2,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "verb_past": {
+                "score": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "verb_present": {
+                "score": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              }
+            },
+            "scots-gaelic": {
+              "article_gender_mutation": {
+                "score": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "copula": {
+                "score": 0.4,
+                "ci95": [
+                  0.0,
+                  0.8
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "noun_genitive": {
+                "score": 0.8,
+                "ci95": [
+                  0.4,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "noun_plural": {
+                "score": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "number_cardinal": {
+                "score": 0.8,
+                "ci95": [
+                  0.4,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "number_ordinal": {
+                "score": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "number_personal": {
+                "score": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              }
+            },
+            "welsh": {
+              "article_gender_mutation": {
+                "score": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "copula": {
+                "score": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "noun_plural": {
+                "score": 0.8,
+                "ci95": [
+                  0.4,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "number_cardinal": {
+                "score": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "number_ordinal": {
+                "score": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "prepositional_pronoun": {
+                "score": 0.4,
+                "ci95": [
+                  0.0,
+                  0.8
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "verb_conditional": {
+                "score": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "verb_imperative": {
+                "score": 0.8,
+                "ci95": [
+                  0.4,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "verb_imperfect": {
+                "score": 0.8,
+                "ci95": [
+                  0.4,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "verb_pluperfect": {
+                "score": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "verb_present": {
+                "score": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              },
+              "verb_preterite": {
+                "score": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_items": 5,
+                "epochs": 1,
+                "consistency": null
+              }
+            }
+          },
+          "failure_examples": [
+            {
+              "id": "blas-morph:breton:verb_present:br-verb-kregiñ:2p",
+              "public": true,
+              "language": "breton",
+              "l1": "none",
+              "phenomenon": "verb_present",
+              "input": "Language: Breton\nTask: Give the present form of the verb for the person given. Write one word: the inflected verb form, with no pronoun, particle or auxiliary.\nVerb: kregiñ\nMeaning: to start\nTense: present\nPerson: 2nd person plural (several people addressed)\nReply with the answer on one line, in this exact form:\nANSWER: <answer>\n",
+              "expected": "krogit",
+              "output": "ANSWER: kregit",
+              "score": 0.0
+            },
+            {
+              "id": "blas-morph:manx:number_ordinal:gv-num-12",
+              "public": true,
+              "language": "manx",
+              "l1": "none",
+              "phenomenon": "number_ordinal",
+              "input": "Language: Manx\nTask: Give the ordinal numeral for the number below: the ordinal ('first', 'second', ...), including the definite article yn as it stands before the ordinal.\nNumber: 12 (twelve)\nReply with the answer on one line, in this exact form:\nANSWER: <answer>\n",
+              "expected": "yn nah jeig",
+              "output": "ANSWER: yn daa yeiggoo",
+              "score": 0.0
+            },
+            {
+              "id": "blas-morph:manx:verb_conditional:gv-verb-cur:dependent:2s",
+              "public": true,
+              "language": "manx",
+              "l1": "none",
+              "phenomenon": "verb_conditional",
+              "input": "Language: Manx\nTask: Give the conditional tense form of the verb: the dependent form (used after cha, nagh and the question particle). Write the verb form followed by the pronoun 'oo'.\nVerb: cur\nMeaning: to give, to put\nTense: conditional\nPerson: 2nd person singular (one person addressed) (oo)\nReply with the answer on one line, in this exact form:\nANSWER: <answer>\n",
+              "expected": "derragh oo",
+              "output": "ANSWER: deragh oo",
+              "score": 0.0
+            }
+          ]
+        },
+        "translation": {
+          "suite": "blas",
+          "test": "translation",
+          "scoring": "translation",
+          "dataset": "full",
+          "status": "complete",
+          "incomplete_reason": null,
+          "first_error": null,
+          "n_items_dataset": 360,
+          "n_errors": 0,
+          "n_truncated_item_epochs": 5,
+          "score": 0.6522356268359109,
+          "ci95": [
+            0.62398842522289,
+            0.6825540913324695
+          ],
+          "n_items": 360,
+          "epochs": 1,
+          "consistency": null,
+          "cost_usd": 1.41328168,
+          "cost_per_correct_usd": 0.006018963520114627,
+          "cost": {
+            "candidate": {
+              "calls": 360,
+              "input_tokens": 18268,
+              "output_tokens": 464842,
+              "cache_read_tokens": 16256,
+              "cache_write_tokens": 0,
+              "cost_usd": 1.41328168
+            },
+            "judge": {
+              "calls": 0,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 0,
+              "cost_usd": 0.0
+            }
+          },
+          "n_human_checked": 0,
+          "by_language": {
+            "breton": {
+              "score": 0.6251914279275568,
+              "ci95": [
+                0.5508216525021085,
+                0.6998138318985168
+              ],
+              "n_items": 60,
+              "epochs": 1,
+              "consistency": null
+            },
+            "cornish": {
+              "score": 0.6478519990133151,
+              "ci95": [
+                0.5749310383605044,
+                0.7185315425613709
+              ],
+              "n_items": 60,
+              "epochs": 1,
+              "consistency": null
+            },
+            "irish": {
+              "score": 0.7583361740100405,
+              "ci95": [
+                0.6998567360706491,
+                0.8126595872796174
+              ],
+              "n_items": 60,
+              "epochs": 1,
+              "consistency": null
+            },
+            "manx": {
+              "score": 0.34578237897020736,
+              "ci95": [
+                0.2966972056868983,
+                0.3948560386737195
+              ],
+              "n_items": 60,
+              "epochs": 1,
+              "consistency": null
+            },
+            "scots-gaelic": {
+              "score": 0.7601518728213155,
+              "ci95": [
+                0.6956163173964806,
+                0.8217928377787389
+              ],
+              "n_items": 60,
+              "epochs": 1,
+              "consistency": null
+            },
+            "welsh": {
+              "score": 0.7760999082730294,
+              "ci95": [
+                0.7286158764883839,
+                0.8187619158002682
+              ],
+              "n_items": 60,
+              "epochs": 1,
+              "consistency": null
+            }
+          },
+          "by_l1": {
+            "none": {
+              "score": 0.6522356268359109,
+              "ci95": [
+                0.6224743776322306,
+                0.680873955218673
+              ],
+              "n_items": 360,
+              "epochs": 1,
+              "consistency": null
+            }
+          },
+          "by_phenomenon": {
+            "from_english": {
+              "score": 0.5862983847899585,
+              "ci95": [
+                0.539005978616022,
+                0.6297898230187344
+              ],
+              "n_items": 150,
+              "epochs": 1,
+              "consistency": null
+            },
+            "legal_or_administrative": {
+              "score": 0.6639780638068296,
+              "ci95": [
+                0.6051001059230043,
+                0.7205004104203893
+              ],
+              "n_items": 60,
+              "epochs": 1,
+              "consistency": null
+            },
+            "to_english": {
+              "score": 0.7134758940934958,
+              "ci95": [
+                0.6646062605953981,
+                0.7593044845681608
+              ],
+              "n_items": 150,
+              "epochs": 1,
+              "consistency": null
+            }
+          },
+          "by_cefr": {
+            "A1": {
+              "score": 0.6939610105270414,
+              "ci95": [
+                0.6364316022432224,
+                0.7498287453277999
+              ],
+              "n_items": 112,
+              "epochs": 1,
+              "consistency": null
+            },
+            "A2": {
+              "score": 0.5845534558275731,
+              "ci95": [
+                0.5240079278461057,
+                0.6444047769657866
+              ],
+              "n_items": 91,
+              "epochs": 1,
+              "consistency": null
+            },
+            "B1": {
+              "score": 0.6379832656075898,
+              "ci95": [
+                0.5541344561779956,
+                0.7212063264794398
+              ],
+              "n_items": 47,
+              "epochs": 1,
+              "consistency": null
+            },
+            "B2": {
+              "score": 0.5982636118246947,
+              "ci95": [
+                0.49793176858585136,
+                0.6927982991340532
+              ],
+              "n_items": 30,
+              "epochs": 1,
+              "consistency": null
+            },
+            "C1": {
+              "score": 0.8127650165479219,
+              "ci95": [
+                0.7315149474056125,
+                0.8923685965835674
+              ],
+              "n_items": 14,
+              "epochs": 1,
+              "consistency": null
+            },
+            "C2": {
+              "score": 0.7893853505353077,
+              "ci95": [
+                0.6886155293447039,
+                0.8902456965227915
+              ],
+              "n_items": 6,
+              "epochs": 1,
+              "consistency": null
+            },
+            "unspecified": {
+              "score": 0.6639780638068296,
+              "ci95": [
+                0.6021172542191833,
+                0.7207375151949164
+              ],
+              "n_items": 60,
+              "epochs": 1,
+              "consistency": null
+            }
+          },
+          "by_evidence": {
+            "blas-app+kaikki": {
+              "score": 0.686593763001711,
+              "ci95": [
+                0.6009919591033585,
+                0.7692817948302507
+              ],
+              "n_items": 44,
+              "epochs": 1,
+              "consistency": null
+            },
+            "blas-app-only": {
+              "score": 0.6422698791818567,
+              "ci95": [
+                0.5997529176976865,
+                0.6842813003350187
+              ],
+              "n_items": 196,
+              "epochs": 1,
+              "consistency": null
+            },
+            "blas-app-unverified": {
+              "score": 0.6478519990133151,
+              "ci95": [
+                0.5721038386523397,
+                0.7161971989176872
+              ],
+              "n_items": 60,
+              "epochs": 1,
+              "consistency": null
+            },
+            "corpus-reference": {
+              "score": 0.6639780638068296,
+              "ci95": [
+                0.6062156279424646,
+                0.7217873930055385
+              ],
+              "n_items": 60,
+              "epochs": 1,
+              "consistency": null
+            }
+          },
+          "by_language_phenomenon": {
+            "breton": {
+              "from_english": {
+                "score": 0.5839663308580418,
+                "ci95": [
+                  0.4628401812039974,
+                  0.7132134942107928
+                ],
+                "n_items": 20,
+                "epochs": 1,
+                "consistency": null
+              },
+              "legal_or_administrative": {
+                "score": 0.4795633928191905,
+                "ci95": [
+                  0.3819281755156628,
+                  0.5751711266885912
+                ],
+                "n_items": 20,
+                "epochs": 1,
+                "consistency": null
+              },
+              "to_english": {
+                "score": 0.8120445601054384,
+                "ci95": [
+                  0.7007780152266834,
+                  0.9139653654742318
+                ],
+                "n_items": 20,
+                "epochs": 1,
+                "consistency": null
+              }
+            },
+            "cornish": {
+              "from_english": {
+                "score": 0.5330489901387723,
+                "ci95": [
+                  0.4326155754670488,
+                  0.6376002512962432
+                ],
+                "n_items": 30,
+                "epochs": 1,
+                "consistency": null
+              },
+              "to_english": {
+                "score": 0.762655007887858,
+                "ci95": [
+                  0.6657045790786298,
+                  0.8517385508715811
+                ],
+                "n_items": 30,
+                "epochs": 1,
+                "consistency": null
+              }
+            },
+            "irish": {
+              "from_english": {
+                "score": 0.7590460394538179,
+                "ci95": [
+                  0.6422814400939808,
+                  0.868023202405044
+                ],
+                "n_items": 20,
+                "epochs": 1,
+                "consistency": null
+              },
+              "legal_or_administrative": {
+                "score": 0.6738730087560609,
+                "ci95": [
+                  0.5996665088905625,
+                  0.748311282338382
+                ],
+                "n_items": 20,
+                "epochs": 1,
+                "consistency": null
+              },
+              "to_english": {
+                "score": 0.8420894738202428,
+                "ci95": [
+                  0.7640710677504428,
+                  0.9133347148811615
+                ],
+                "n_items": 20,
+                "epochs": 1,
+                "consistency": null
+              }
+            },
+            "manx": {
+              "from_english": {
+                "score": 0.3357660055919786,
+                "ci95": [
+                  0.28079901953801023,
+                  0.3952611068432616
+                ],
+                "n_items": 30,
+                "epochs": 1,
+                "consistency": null
+              },
+              "to_english": {
+                "score": 0.35579875234843594,
+                "ci95": [
+                  0.27112640796194454,
+                  0.43824153243743175
+                ],
+                "n_items": 30,
+                "epochs": 1,
+                "consistency": null
+              }
+            },
+            "scots-gaelic": {
+              "from_english": {
+                "score": 0.6847028918527934,
+                "ci95": [
+                  0.5886620134159023,
+                  0.776738324392959
+                ],
+                "n_items": 30,
+                "epochs": 1,
+                "consistency": null
+              },
+              "to_english": {
+                "score": 0.8356008537898373,
+                "ci95": [
+                  0.7453277420686818,
+                  0.9128914906157266
+                ],
+                "n_items": 30,
+                "epochs": 1,
+                "consistency": null
+              }
+            },
+            "welsh": {
+              "from_english": {
+                "score": 0.723948684237512,
+                "ci95": [
+                  0.6487656892755282,
+                  0.7959452268596385
+                ],
+                "n_items": 20,
+                "epochs": 1,
+                "consistency": null
+              },
+              "legal_or_administrative": {
+                "score": 0.8384977898452369,
+                "ci95": [
+                  0.7754105907206902,
+                  0.8966075779981262
+                ],
+                "n_items": 20,
+                "epochs": 1,
+                "consistency": null
+              },
+              "to_english": {
+                "score": 0.7658532507363395,
+                "ci95": [
+                  0.6732383414325737,
+                  0.8487022429903835
+                ],
+                "n_items": 20,
+                "epochs": 1,
+                "consistency": null
+              }
+            }
+          },
+          "failure_examples": [
+            {
+              "id": "blas-translation-cornish-kw-sent-tat-1356-from_english",
+              "public": true,
+              "language": "cornish",
+              "l1": "none",
+              "phenomenon": "from_english",
+              "input": "Translate this English sentence into Cornish.\nReply with the Cornish translation only, on one line, with no notes or explanation.\n\nEnglish: Do you like dogs?\n",
+              "expected": "Yw da genes keun?",
+              "output": "A garowgh why kewayn?",
+              "score": 0.10245833048705516
+            },
+            {
+              "id": "blas-translation-scots-gaelic-gd-sent-0223-from_english",
+              "public": true,
+              "language": "scots-gaelic",
+              "l1": "none",
+              "phenomenon": "from_english",
+              "input": "Translate this English sentence into Scottish Gaelic.\nReply with the Scottish Gaelic translation only, on one line, with no notes or explanation.\n\nEnglish: He is a good carpenter.\n",
+              "expected": "Tha e na dheagh shaor.",
+              "output": "'S e saor math a th' ann.",
+              "score": 0.14971858090200957
+            },
+            {
+              "id": "blas-translation-manx-gv-sent-parallel-15649-from_english",
+              "public": true,
+              "language": "manx",
+              "l1": "none",
+              "phenomenon": "from_english",
+              "input": "Translate this English sentence into Manx.\nReply with the Manx translation only, on one line, with no notes or explanation.\n\nEnglish: Have you made my bed?\n",
+              "expected": "Vel shiu er chiartaghey my lhiabbee?",
+              "output": "Vel oo er n'yannoo my lhie?",
+              "score": 0.2005181769040606
+            }
+          ]
+        },
+        "tutor_accuracy": {
+          "suite": "blas",
+          "test": "tutor_accuracy",
+          "scoring": "tutor",
+          "dataset": "full",
+          "status": "complete",
+          "incomplete_reason": null,
+          "first_error": null,
+          "n_items_dataset": 180,
+          "n_errors": 0,
+          "n_truncated_item_epochs": 1,
+          "score": 0.8,
+          "ci95": [
+            0.7388888888888889,
+            0.8555555555555555
+          ],
+          "n_items": 180,
+          "epochs": 1,
+          "consistency": null,
+          "cost_usd": 0.85379517,
+          "cost_per_correct_usd": 0.005929133125,
+          "cost": {
+            "candidate": {
+              "calls": 180,
+              "input_tokens": 26310,
+              "output_tokens": 251149,
+              "cache_read_tokens": 10496,
+              "cache_write_tokens": 0,
+              "cost_usd": 0.78007188
+            },
+            "judge": {
+              "calls": 403,
+              "input_tokens": 116621,
+              "output_tokens": 163180,
+              "cache_read_tokens": 1170,
+              "cache_write_tokens": 0,
+              "cost_usd": 0.07372329
+            }
+          },
+          "n_human_checked": 0,
+          "by_language": {
+            "irish": {
+              "score": 0.85,
+              "ci95": [
+                0.75,
+                0.9333333333333333
+              ],
+              "n_items": 60,
+              "epochs": 1,
+              "consistency": null
+            },
+            "scots-gaelic": {
+              "score": 0.75,
+              "ci95": [
+                0.6333333333333333,
+                0.85
+              ],
+              "n_items": 60,
+              "epochs": 1,
+              "consistency": null
+            },
+            "welsh": {
+              "score": 0.8,
+              "ci95": [
+                0.7,
+                0.9
+              ],
+              "n_items": 60,
+              "epochs": 1,
+              "consistency": null
+            }
+          },
+          "by_l1": {
+            "none": {
+              "score": 0.8,
+              "ci95": [
+                0.7388888888888889,
+                0.8611111111111112
+              ],
+              "n_items": 180,
+              "epochs": 1,
+              "consistency": null
+            }
+          },
+          "by_phenomenon": {
+            "application": {
+              "score": 0.6363636363636364,
+              "ci95": [
+                0.36363636363636365,
+                0.9090909090909091
+              ],
+              "n_items": 11,
+              "epochs": 1,
+              "consistency": null
+            },
+            "clean": {
+              "score": 0.7666666666666667,
+              "ci95": [
+                0.6325000000000014,
+                0.9
+              ],
+              "n_items": 30,
+              "epochs": 1,
+              "consistency": null
+            },
+            "clothing": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 1,
+              "epochs": 1,
+              "consistency": null
+            },
+            "communication": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 2,
+              "epochs": 1,
+              "consistency": null
+            },
+            "comparison": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 1,
+              "epochs": 1,
+              "consistency": null
+            },
+            "comprehension": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 1,
+              "epochs": 1,
+              "consistency": null
+            },
+            "conjugation": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 1,
+              "epochs": 1,
+              "consistency": null
+            },
+            "conjunctions": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 1,
+              "epochs": 1,
+              "consistency": null
+            },
+            "conversation": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 1,
+              "epochs": 1,
+              "consistency": null
+            },
+            "copula": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 2,
+              "epochs": 1,
+              "consistency": null
+            },
+            "daily_life": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 1,
+              "epochs": 1,
+              "consistency": null
+            },
+            "declension": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 3,
+              "epochs": 1,
+              "consistency": null
+            },
+            "discourse": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 2,
+              "epochs": 1,
+              "consistency": null
+            },
+            "grammar": {
+              "score": 0.8095238095238095,
+              "ci95": [
+                0.6666666666666666,
+                0.9285714285714286
+              ],
+              "n_items": 42,
+              "epochs": 1,
+              "consistency": null
+            },
+            "grammar_point": {
+              "score": 0.5833333333333334,
+              "ci95": [
+                0.3333333333333333,
+                0.8333333333333334
+              ],
+              "n_items": 12,
+              "epochs": 1,
+              "consistency": null
+            },
+            "guide": {
+              "score": 0.9,
+              "ci95": [
+                0.75,
+                1.0
+              ],
+              "n_items": 20,
+              "epochs": 1,
+              "consistency": null
+            },
+            "health": {
+              "score": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n_items": 1,
+              "epochs": 1,
+              "consistency": null
+            },
+            "mutation": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 1,
+              "epochs": 1,
+              "consistency": null
+            },
+            "orthography_doubled_letter": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 7,
+              "epochs": 1,
+              "consistency": null
+            },
+            "passive": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 1,
+              "epochs": 1,
+              "consistency": null
+            },
+            "prepositions": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 2,
+              "epochs": 1,
+              "consistency": null
+            },
+            "questions": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 2,
+              "epochs": 1,
+              "consistency": null
+            },
+            "recall": {
+              "score": 0.5,
+              "ci95": [
+                0.0,
+                1.0
+              ],
+              "n_items": 4,
+              "epochs": 1,
+              "consistency": null
+            },
+            "relative_clauses": {
+              "score": 0.5,
+              "ci95": [
+                0.0,
+                1.0
+              ],
+              "n_items": 2,
+              "epochs": 1,
+              "consistency": null
+            },
+            "subordinate_clauses": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 3,
+              "epochs": 1,
+              "consistency": null
+            },
+            "unit_focus": {
+              "score": 0.8,
+              "ci95": [
+                0.5,
+                1.0
+              ],
+              "n_items": 10,
+              "epochs": 1,
+              "consistency": null
+            },
+            "verbal_noun": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 1,
+              "epochs": 1,
+              "consistency": null
+            },
+            "vocabulary": {
+              "score": 0.7333333333333333,
+              "ci95": [
+                0.5333333333333333,
+                0.9333333333333333
+              ],
+              "n_items": 15,
+              "epochs": 1,
+              "consistency": null
+            }
+          },
+          "by_cefr": {
+            "A1": {
+              "score": 0.8636363636363636,
+              "ci95": [
+                0.7272727272727273,
+                1.0
+              ],
+              "n_items": 22,
+              "epochs": 1,
+              "consistency": null
+            },
+            "A2": {
+              "score": 0.7777777777777778,
+              "ci95": [
+                0.6296296296296297,
+                0.9259259259259259
+              ],
+              "n_items": 27,
+              "epochs": 1,
+              "consistency": null
+            },
+            "B1": {
+              "score": 0.7380952380952381,
+              "ci95": [
+                0.5952380952380952,
+                0.8571428571428571
+              ],
+              "n_items": 42,
+              "epochs": 1,
+              "consistency": null
+            },
+            "B2": {
+              "score": 0.7391304347826086,
+              "ci95": [
+                0.5652173913043478,
+                0.9130434782608695
+              ],
+              "n_items": 23,
+              "epochs": 1,
+              "consistency": null
+            },
+            "C1": {
+              "score": 0.7,
+              "ci95": [
+                0.4,
+                1.0
+              ],
+              "n_items": 10,
+              "epochs": 1,
+              "consistency": null
+            },
+            "C2": {
+              "score": 0.5,
+              "ci95": [
+                0.0,
+                1.0
+              ],
+              "n_items": 2,
+              "epochs": 1,
+              "consistency": null
+            },
+            "unspecified": {
+              "score": 0.8888888888888888,
+              "ci95": [
+                0.8148148148148148,
+                0.9629629629629629
+              ],
+              "n_items": 54,
+              "epochs": 1,
+              "consistency": null
+            }
+          },
+          "by_evidence": {
+            "blas-app-only": {
+              "score": 0.85,
+              "ci95": [
+                0.75,
+                0.9333333333333333
+              ],
+              "n_items": 60,
+              "epochs": 1,
+              "consistency": null
+            },
+            "distractor-derived-unverified": {
+              "score": 0.7610619469026548,
+              "ci95": [
+                0.672566371681416,
+                0.8407079646017699
+              ],
+              "n_items": 113,
+              "epochs": 1,
+              "consistency": null
+            },
+            "planted-typo": {
+              "score": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "n_items": 7,
+              "epochs": 1,
+              "consistency": null
+            }
+          },
+          "by_language_phenomenon": {
+            "irish": {
+              "clean": {
+                "score": 0.8,
+                "ci95": [
+                  0.5,
+                  1.0
+                ],
+                "n_items": 10,
+                "epochs": 1,
+                "consistency": null
+              },
+              "grammar": {
+                "score": 0.8461538461538461,
+                "ci95": [
+                  0.6153846153846154,
+                  1.0
+                ],
+                "n_items": 13,
+                "epochs": 1,
+                "consistency": null
+              },
+              "guide": {
+                "score": 0.9230769230769231,
+                "ci95": [
+                  0.7692307692307693,
+                  1.0
+                ],
+                "n_items": 13,
+                "epochs": 1,
+                "consistency": null
+              },
+              "vocabulary": {
+                "score": 0.75,
+                "ci95": [
+                  0.5,
+                  1.0
+                ],
+                "n_items": 12,
+                "epochs": 1,
+                "consistency": null
+              }
+            },
+            "scots-gaelic": {
+              "application": {
+                "score": 0.6363636363636364,
+                "ci95": [
+                  0.36363636363636365,
+                  0.9090909090909091
+                ],
+                "n_items": 11,
+                "epochs": 1,
+                "consistency": null
+              },
+              "clean": {
+                "score": 0.8,
+                "ci95": [
+                  0.5,
+                  1.0
+                ],
+                "n_items": 10,
+                "epochs": 1,
+                "consistency": null
+              },
+              "grammar_point": {
+                "score": 0.5833333333333334,
+                "ci95": [
+                  0.3333333333333333,
+                  0.8333333333333334
+                ],
+                "n_items": 12,
+                "epochs": 1,
+                "consistency": null
+              },
+              "unit_focus": {
+                "score": 0.8333333333333334,
+                "ci95": [
+                  0.5,
+                  1.0
+                ],
+                "n_items": 6,
+                "epochs": 1,
+                "consistency": null
+              }
+            },
+            "welsh": {
+              "clean": {
+                "score": 0.7,
+                "ci95": [
+                  0.4,
+                  1.0
+                ],
+                "n_items": 10,
+                "epochs": 1,
+                "consistency": null
+              },
+              "grammar": {
+                "score": 0.7931034482758621,
+                "ci95": [
+                  0.6551724137931034,
+                  0.9310344827586207
+                ],
+                "n_items": 29,
+                "epochs": 1,
+                "consistency": null
+              },
+              "guide": {
+                "score": 0.8571428571428571,
+                "ci95": [
+                  0.5714285714285714,
+                  1.0
+                ],
+                "n_items": 7,
+                "epochs": 1,
+                "consistency": null
+              },
+              "orthography_doubled_letter": {
+                "score": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "n_items": 7,
+                "epochs": 1,
+                "consistency": null
+              }
+            }
+          },
+          "tutor": {
+            "headline": "rule-only: found AND fixed AND no over-correction",
+            "judges": [
+              "deepseek/deepseek-v4.1-flash-1017",
+              "qwen/qwen3.8-flash"
+            ],
+            "components": {
+              "found": 0.8166666666666667,
+              "fixed": 0.8055555555555556,
+              "no_overcorrection": 0.85
+            },
+            "explanation": {
+              "label": "judge-marked, not human-validated",
+              "status": "scored",
+              "score": 0.655367231638418,
+              "ci95": [
+                0.5819209039548022,
+                0.7288135593220338
+              ],
+              "n_items": 177,
+              "epochs": 1,
+              "judged_item_epochs": 175,
+              "unscored_item_epochs": 3,
+              "judge_agreement": 0.9428571428571428,
+              "judge_failures": 3
+            }
+          },
+          "failure_examples": [
+            {
+              "id": "blas-tutor-welsh-exd-73d43ee1db",
+              "public": true,
+              "language": "welsh",
+              "l1": "none",
+              "phenomenon": "grammar",
+              "input": "You are a Welsh language tutor checking a sentence written by a learner.\nLanguage: Welsh\nThe sentence may contain one error, or it may already be correct.\nIf it has an error, change only that one error: give the exact erroneous substring and the replacement for it. If it is correct, set has_error to false, leave error_span and correction empty and repeat the sentence as corrected_sentence.\nSentence: Bues i'n gweithio fel athro am bum blynedd.\nReply with one JSON object and nothing else:\n{\"has_e…",
+              "expected": "Bues i'n gweithio fel athro am bum mlynedd.",
+              "output": "{\"has_error\": false, \"error_span\": \"\", \"correction\": \"\", \"corrected_sentence\": \"Bues i'n gweithio fel athro am bum blynedd.\", \"explanation\": \"The sentence is correct: 'Bues i'n' is a valid colloquial past-tense form, and 'am bum blynedd' correctly uses the soft mutation after 'am'.\"}",
+              "score": 0.0
+            },
+            {
+              "id": "blas-tutor-welsh-exd-facf492c47",
+              "public": true,
+              "language": "welsh",
+              "l1": "none",
+              "phenomenon": "grammar",
+              "input": "You are a Welsh language tutor checking a sentence written by a learner.\nLanguage: Welsh\nThe sentence may contain one error, or it may already be correct.\nIf it has an error, change only that one error: give the exact erroneous substring and the replacement for it. If it is correct, set has_error to false, leave error_span and correction empty and repeat the sentence as corrected_sentence.\nSentence: y llyfr mae ar y bwrdd\nReply with one JSON object and nothing else:\n{\"has_error\": true|false, \"e…",
+              "expected": "y llyfr sydd ar y bwrdd",
+              "output": "{\"has_error\":true,\"error_span\":\"y llyfr mae\",\"correction\":\"Mae'r llyfr\",\"corrected_sentence\":\"Mae'r llyfr ar y bwrdd\",\"explanation\":\"Welsh normally places the verb first. Here, 'mae' (is) combines with 'y' (the) to form 'mae'r': 'Mae'r llyfr ar y bwrdd' means 'The book is on the table'.\"}",
+              "score": 0.0
+            }
+          ]
+        }
+      },
+      "overall": {
+        "score": 0.7498192830193777,
+        "ci95": [
+          0.7230662678860597,
+          0.7750088942125914
+        ],
+        "n_tests": 3,
+        "n_items": 900
+      }
+    }
+  },
+  "tool_versions": {
+    "inspect_ai": "0.3.291"
+  }
+}
