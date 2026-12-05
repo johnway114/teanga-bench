@@ -983,15 +983,13 @@ def _dataset_json_ld(
             "https://doi.org/10.5281/zenodo.24305705",
             "https://huggingface.co/datasets/johnconway114/teanga-bench",
         ],
+        # A DataDownload is a file. The repository page is HTML, so it stays in
+        # sameAs rather than distribution. Every download names its file format.
         "distribution": [
             {
                 "@type": "DataDownload",
                 "encodingFormat": "application/json",
                 "contentUrl": data_url or f"{base}/data/leaderboard.json",
-            },
-            {
-                "@type": "DataDownload",
-                "contentUrl": REPO_URL,
             },
         ],
     }
