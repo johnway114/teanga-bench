@@ -157,32 +157,39 @@ def test_published_v1_archive_keeps_the_nine_scores_off_the_v2_board():
     assert {m["model"]: m["overall"]["score"] for m in v1_board["models"]} == V1_SCORES
     v2_board = json.loads((REPO_ROOT / "results" / "leaderboard.json").read_text(encoding="utf-8"))
     assert v2_board["methodology"] == V2
-    assert v2_board["models"] == []
-    assert not list((REPO_ROOT / "results" / "runs").glob("*.json"))
+    v2_ids = {model["model"] for model in v2_board["models"]}
+    assert v2_ids
+    assert not (v2_ids & set(V1_SCORES))
+    for path in (REPO_ROOT / "results" / "runs").glob("*.json"):
+        document = json.loads(path.read_text(encoding="utf-8"))
+        assert methodology_of(document) == V2
+        assert document["model"]["id"] not in V1_SCORES
 
 
-def test_site_keeps_v1_urls_and_leaves_v2_empty(tmp_path):
+def test_site_keeps_v1_urls_and_keeps_v1_scores_off_v2(tmp_path):
     out = tmp_path / "site"
     runs = {}
     for path in (REPO_ROOT / "results" / "v1-archive" / "runs").glob("*.json"):
         document = json.loads(path.read_text(encoding="utf-8"))
         runs[document["model"]["id"]] = document
     summary = build_site(REPO_ROOT / "results", out, repo_root=REPO_ROOT)
-    assert summary["suites"]["blas"]["ranked"] == 0
+    assert summary["suites"]["blas"]["ranked"] >= 1
     assert summary["archive"]["blas"]["ranked"] == 9
     assert summary["archive"]["tonada"]["ranked"] == 9
     redirects = []
     for suite, host in (("blas", "https://research.blasapp.com"), ("tonada", "https://research.tonadaapp.com")):
         v2 = json.loads((out / suite / "data" / "leaderboard.json").read_text(encoding="utf-8"))
         v1 = json.loads((out / suite / "v1" / "data" / "leaderboard.json").read_text(encoding="utf-8"))
-        assert v2["methodology"] == V2 and v2["models"] == []
+        assert v2["methodology"] == V2
+        assert not ({m["model"] for m in v2["models"]} & set(V1_SCORES))
         assert {m["model"] for m in v1["models"]} == set(V1_SCORES)
         home = (out / suite / "index.html").read_text(encoding="utf-8")
-        assert "v2 leaderboard" in home and 'href="./v1/"' in home
+        assert 'href="./v1/"' in home
         assert "not comparable" in home
         assert "10.5281/zenodo.24305705" in home
         archive_home = (out / suite / "v1" / "index.html").read_text(encoding="utf-8")
-        assert "v1 (archived)" in archive_home and "not comparable" in archive_home
+        assert "v1 (archived)" in archive_home and "v2 leaderboard" in archive_home
+        assert "not comparable" in archive_home
         method = (out / suite / "methodology.html").read_text(encoding="utf-8")
         assert "v1 (archived)" in method and "not comparable" in method
         for model in v1["models"]:

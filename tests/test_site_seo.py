@@ -20,7 +20,7 @@ from teanga_bench.og_cards import (
     build_card_svg,
     render_card_png,
 )
-from teanga_bench.site import SUITES, _json_ld_script, build_site
+from teanga_bench.site import REPO_URL, SUITES, _json_ld_script, build_site
 
 EXPECTED_CLEAN_PATHS = {
     "blas": {
@@ -105,7 +105,8 @@ def test_every_html_page_has_canonical_og_and_twitter_tags(tmp_path):
     build_site(_two_runs(tmp_path), out, repo_root=_repo(tmp_path))
 
     all_pages = sorted(out.rglob("*.html"))
-    assert len(all_pages) == 17  # suites.html + 2 * (6 suite pages + 2 model pages)
+    # suites.html + 2 * (6 suite pages + 2 model pages) + 7 Blas Open Lab pages
+    assert len(all_pages) == 24
 
     for page in all_pages:
         soup = BeautifulSoup(page.read_text(encoding="utf-8"), "html.parser")
@@ -181,9 +182,35 @@ def test_dataset_json_ld_on_key_pages_and_safely_escaped(tmp_path):
             assert payload["isAccessibleForFree"] is True
             assert payload["creator"]["name"] == "John Conway"
             assert expected_keywords[suite_key].issubset(set(payload["keywords"]))
-            urls = {d["contentUrl"] for d in payload["distribution"] if d.get("@type") == "DataDownload"}
-            assert urls == {f"{base}/data/leaderboard.json", "https://github.com/johnway114/teanga-bench"}
+            downloads = [d for d in payload["distribution"] if d.get("@type") == "DataDownload"]
+            assert downloads == [
+                {
+                    "@type": "DataDownload",
+                    "encodingFormat": "application/json",
+                    "contentUrl": f"{base}/data/leaderboard.json",
+                }
+            ]
+            for download in downloads:
+                assert download["contentUrl"].startswith("https://")
+                assert download["encodingFormat"]
+            assert REPO_URL in payload["sameAs"]
+            assert all(item.get("contentUrl") != REPO_URL for item in payload["distribution"])
+            assert 50 <= len(payload["description"]) <= 5000
             assert payload["dateModified"] == "2026-11-13T09:30:00+00:00"
+
+    for page in out.rglob("*.html"):
+        soup = BeautifulSoup(page.read_text(encoding="utf-8"), "html.parser")
+        for script_tag in soup.find_all("script", attrs={"type": "application/ld+json"}):
+            payload = json.loads(script_tag.string)
+            if payload.get("@type") != "Dataset":
+                continue
+            assert payload["name"]
+            assert 50 <= len(payload["description"]) <= 5000
+            for download in payload.get("distribution") or []:
+                assert download["@type"] == "DataDownload"
+                assert download["contentUrl"].startswith("https://")
+                assert download["encodingFormat"]
+                assert download["contentUrl"] != REPO_URL
 
     script = _json_ld_script({"name": "</script><script>alert(1)</script><!--&>"})
     assert "</script>" not in script[len('<script type="application/ld+json">') : -len("</script>")]
@@ -239,11 +266,18 @@ def test_sitemaps_and_robots_txt_have_clean_canonical_urls(tmp_path):
         root = ET.fromstring(sitemap_text)
         locs = [el.text for el in root.findall("sm:url/sm:loc", ns)]
         expected = list(pages.values()) + [f"{base}/models/a-strong", f"{base}/models/b-weak"]
+        if suite_key == "blas":
+            expected += [
+                f"{base}/{slug}"
+                for slug in ("lab", "speech", "transcribe", "write", "benchmarks", "arena", "developers")
+            ]
         assert locs == expected
         assert all(not loc.endswith(".html") for loc in locs)
         assert f"{base}/models/c-capped" not in locs
         lastmods = [el.text for el in root.findall("sm:url/sm:lastmod", ns)]
-        assert len(lastmods) == len(locs)
+        # Open Lab pages are not tied to a results timestamp, so they have no lastmod.
+        undated = 7 if suite_key == "blas" else 0
+        assert len(lastmods) == len(locs) - undated
 
 
 def test_empty_results_still_generate_seo_files(tmp_path):
